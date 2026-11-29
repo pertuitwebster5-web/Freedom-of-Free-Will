@@ -75,7 +75,13 @@ The live contribution total reports settled invoice amounts in USD. The BTC quan
 4. Invitations and updates are sent only after an administrator explicitly clicks the corresponding action. The email service must be configured before these actions can succeed.
 5. Invitation codes contain 256 bits of random data. Before opening the endpoint broadly, configure request throttling at the hosting/API gateway; CORS is not an access-control mechanism.
 
-## 6. Publish poll results
+## 6. Enable website email signup
+
+The homepage form uses double opt-in. A visitor submits an address, receives a confirmation link, and becomes an active subscriber only after confirming within 48 hours. The database stores pending/active status and a hash of the confirmation token. Unsubscribing marks the address inactive; a later signup requires a fresh confirmation.
+
+The same Resend sender configuration above is used. Deploy the `subscribe` and `confirm-subscription` functions with the rest of the functions. `send-communications` includes confirmed website subscribers and separately opted-in poll invitees, sends each email separately, and provides a one-click unsubscribe page.
+
+## 7. Publish poll results
 
 The public results endpoint returns aggregate counts only after the poll is closed (or `results_public` is enabled). Set the poll’s close time in the Supabase database after the voting window is decided. Until then, the voter dashboard retains its clearly labeled sample display.
 
