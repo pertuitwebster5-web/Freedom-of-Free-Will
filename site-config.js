@@ -1,7 +1,7 @@
 // Public client configuration only. Never put service-role, Stripe, Resend, or BTCPay secrets here.
 window.SOCIETY_CONFIG = {
-  supabaseUrl: '',       // e.g. https://your-project.supabase.co
-  publishableKey: '',    // Supabase publishable/anon key; safe only with the included RLS rules
+  supabaseUrl: 'https://rqwibzthjjlpqorauswt.supabase.co',
+  publishableKey: 'sb_publishable_EIJmrOUU3c5BjMdA9iiRZQ_3jWqn33a',
 };
 window.societyFunction = async function (name, { method = 'POST', body, accessToken } = {}) {
   const config = window.SOCIETY_CONFIG || {};

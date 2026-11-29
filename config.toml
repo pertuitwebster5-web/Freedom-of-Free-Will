@@ -1,0 +1,35 @@
+project_id = "true-free-will-society"
+
+[functions.validate-invitation]
+verify_jwt = false
+
+[functions.cast-vote]
+verify_jwt = false
+
+[functions.public-results]
+verify_jwt = false
+
+[functions.create-donation-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false
+
+[functions.create-btcpay-invoice]
+verify_jwt = false
+
+[functions.fundraising-summary]
+verify_jwt = false
+
+[functions.btcpay-webhook]
+verify_jwt = false
+
+[functions.unsubscribe]
+verify_jwt = false
+
+
+[functions.subscribe]
+verify_jwt = false
+
+[functions.confirm-subscription]
+verify_jwt = false
