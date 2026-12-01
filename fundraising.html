@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef"><meta name="description" content="Live fundraising and poll participation figures for the True Free Will Society."><title>Fundraising and participation — True Free Will Society</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17251f;--muted:#626b63;--paper:#f7f5ef;--green:#234d3c;--lime:#d7ed8c;--line:#d9ddd2;--white:#fffefa;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans)}
+.top{background:var(--green);color:#eef3df;text-align:center;padding:9px 16px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wrap{width:min(1080px,calc(100% - 40px));margin:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{text-decoration:none;font-weight:700;letter-spacing:-.02em}.brand span:first-child{color:var(--green);font-family:var(--serif);font-size:22px;margin-right:8px}
+nav{display:flex;gap:20px;flex-wrap:wrap}nav a{font-size:13px;text-decoration:none;color:#3f4941}nav a:hover{color:#6c8534}
+.hero{padding:56px 0 30px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:#71864e}
+h1{font:500 clamp(36px,5vw,54px)/1.08 var(--serif);letter-spacing:-.035em;margin:14px 0 12px}
+.hero p{max-width:620px;color:var(--muted);margin:0}
+.status{margin-top:18px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--green)}
+.dot{width:7px;height:7px;border-radius:50%;background:#8aa05a;display:inline-block}
+section.block{padding:30px 0 10px}
+.block h2{font:500 30px var(--serif);letter-spacing:-.03em;margin:0 0 6px}
+.block .lead{color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--white);border:1px solid var(--line);padding:22px 22px 24px}
+.card h3{font:500 19px var(--serif);margin:0 0 4px}
+.card small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.04em;text-transform:uppercase}
+.big{font:600 34px/1.1 var(--sans);letter-spacing:-.02em;margin:12px 0 2px;font-variant-numeric:tabular-nums}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.mini{background:var(--white);border:1px solid var(--line);padding:16px 18px}
+.mini strong{display:block;font:600 22px var(--sans);font-variant-numeric:tabular-nums}
+.mini span{font-size:12px;color:var(--muted)}
+.results{background:var(--white);border:1px solid var(--line);padding:24px}
+.question{font:500 19px var(--serif);margin:0 0 18px}
+.barrow{display:grid;grid-template-columns:110px 1fr 62px;gap:12px;align-items:center;margin-bottom:12px;font-size:13.5px}
+.track{height:9px;background:#eceee5;border-radius:99px;overflow:hidden}
+.fill{height:100%;background:var(--green);width:0;transition:width .5s ease}
+.count{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.note{border-left:3px solid var(--lime);background:#f2f5e9;padding:12px 16px;font-size:12.5px;color:#4c5749;margin-top:18px}
+.note strong{color:var(--ink)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:13.5px;padding:12px 18px;border-radius:3px}
+.btn-primary{background:var(--green);color:#fff}.btn-secondary{border:1px solid #bbc3b6;color:var(--ink)}
+footer{margin-top:46px;background:#17251f;color:#e5eadd;padding:34px 0 24px;font-size:12.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#e5eadd}
+@media(max-width:760px){.grid,.split{grid-template-columns:1fr}.barrow{grid-template-columns:92px 1fr 52px}}
+</style></head>
+<body>
+<div class="top">True Free Will Society · Live figures</div>
+<div class="wrap nav"><a class="brand" href="index.html"><span>∿</span>True Free Will Society</a><nav><a href="index.html">Home</a><a href="programs.html">Programs</a><a href="poll.html">Opinion poll</a><a href="voter-dashboard.html">Voter overview</a></nav></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">Fundraising &amp; participation</div>
+    <h1>What the community has done so far.</h1>
+    <p>Every figure on this page is read live from the Society’s records: settled contributions only, and accepted votes only. Nothing here is estimated.</p>
+    <div class="status"><span class="pill"><span class="dot"></span>Live figures</span><span id="updated">Loading…</span></div>
+  </section>
+
+  <section class="block">
+    <h2>Fundraising</h2>
+    <p class="lead">Card payments count once Stripe confirms them; Bitcoin and Lightning count once the invoice settles. Pending, expired and invalid invoices are excluded.</p>
+    <div class="grid">
+      <article class="card"><small>Total settled</small><div class="big" id="total">—</div><span style="font-size:12px;color:var(--muted)">USD, card + Bitcoin</span></article>
+      <article class="card"><small>By card</small><div class="big" id="card">—</div><span style="font-size:12px;color:var(--muted)">Stripe Checkout</span></article>
+      <article class="card"><small>Bitcoin / Lightning</small><div class="big" id="crypto">—</div><span style="font-size:12px;color:var(--muted)">BTCPay settled invoices</span></article>
+    </div>
+    <div class="split">
+      <div class="mini"><strong id="card-status">—</strong><span>Card donations</span></div>
+      <div class="mini"><strong id="crypto-status">—</strong><span>Bitcoin donations</span></div>
+    </div>
+    <div class="cta"><a class="btn btn-primary" href="programs.html#donation-form">Make a contribution ↗</a><a class="btn btn-secondary" href="programs.html">See the programs</a></div>
+  </section>
+
+  <section class="block">
+    <h2>Poll participation</h2>
+    <p class="lead">Votes are anonymous: the records hold a choice and a time, never a name, email, or invitation. The Society has published the running totals, so they update here as votes come in.</p>
+    <div class="results" id="results">
+      <div class="question" id="question">Do you agree with the Freedom of Free Will policy?</div>
+      <div class="barrow"><span>Agree</span><div class="track"><div class="fill" data-choice="agree"></div></div><span class="count" data-count="agree">—</span></div>
+      <div class="barrow"><span>Disagree</span><div class="track"><div class="fill" data-choice="disagree"></div></div><span class="count" data-count="disagree">—</span></div>
+      <div class="barrow"><span>Unsure / need more info</span><div class="track"><div class="fill" data-choice="unsure"></div></div><span class="count" data-count="unsure">—</span></div>
+      <div class="split" style="margin-top:18px">
+        <div class="mini"><strong id="vote-total">—</strong><span id="vote-total-label">Accepted votes</span></div>
+        <div class="mini"><strong id="vote-status">—</strong><span>Publishing</span></div>
+      </div>
+      <div class="note" id="results-note"><strong>Results not published yet.</strong> The aggregate totals appear here after the poll closes, or when the Society publishes them early.</div>
+    </div>
+    <div class="cta"><a class="btn btn-secondary" href="poll.html">Open the opinion poll ↗</a><a class="btn btn-secondary" href="voter-dashboard.html">Voter overview</a></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 2026 True Free Will Society · Figures read live from the Society’s records</span><a href="index.html">Return to the website</a></div></footer>
+<script src="site-config.js"></script>
+<script>
+const money = (cents) => '$' + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const set = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+const ready = Boolean(window.SOCIETY_CONFIG?.supabaseUrl && window.SOCIETY_CONFIG?.publishableKey);
+
+async function loadFundraising() {
+  if (!ready) { set('updated', 'Backend not connected — figures unavailable.'); return; }
+  try {
+    const data = await societyFunction('fundraising-summary', { method: 'GET' });
+    set('total', money(data.settledTotalCents));
+    set('card', money(data.settledCardCents));
+    set('crypto', money(data.settledCryptoCents));
+    set('card-status', data.cardConfigured ? 'Open' : 'Not set up');
+    set('crypto-status', data.cryptoConfigured ? 'Open' : 'Not set up');
+  } catch (error) {
+    set('updated', 'Fundraising figures could not be loaded right now.');
+  }
+}
+
+async function loadResults() {
+  if (!ready) return;
+  try {
+    const data = await societyFunction('public-results', { method: 'GET' });
+    if (!data.available) {
+      set('vote-status', 'Closed');
+      set('vote-total', '—');
+      return;
+    }
+    set('question', data.question);
+    for (const choice of Object.keys(data.counts)) {
+      const count = data.counts[choice];
+      const bar = document.querySelector(`.fill[data-choice="${choice}"]`);
+      const label = document.querySelector(`.count[data-count="${choice}"]`);
+      if (bar) bar.style.width = data.total ? Math.round(count / data.total * 100) + '%' : '0%';
+      if (label) label.textContent = count;
+    }
+    set('vote-total', data.total);
+    set('vote-status', 'Published');
+    if (!data.total) {
+      set('vote-total', '0');
+      document.getElementById('results-note').innerHTML = '<strong>No votes yet.</strong> Voting is open to everyone and takes under a minute; totals update as responses arrive.';
+      return;
+    }
+    document.getElementById('results-note').innerHTML = '<strong>Published aggregate totals.</strong> Individual votes and voter identities are never displayed.';
+  } catch (error) {
+    set('vote-status', 'Unavailable');
+  }
+}
+
+loadFundraising();
+loadResults();
+set('updated', 'Figures refreshed ' + new Date().toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }));
+</script>
+</body></html>
