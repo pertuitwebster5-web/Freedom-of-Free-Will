@@ -43,7 +43,7 @@ footer a{color:#e5eadd}
 </style></head>
 <body>
 <div class="top">True Free Will Society · Live figures</div>
-<div class="wrap nav"><a class="brand" href="index.html"><span>∿</span>True Free Will Society</a><nav><a href="index.html">Home</a><a href="programs.html">Programs</a><a href="poll.html">Opinion poll (closed)</a><a href="voter-dashboard.html">Voter overview</a><a href="policies.html">Our policies</a></nav></div>
+<div class="wrap nav"><a class="brand" href="index.html"><span>∿</span>True Free Will Society</a><nav><a href="index.html">Home</a><a href="programs.html">Programs</a><a href="poll.html">Opinion poll</a><a href="voter-dashboard.html">Voter overview</a><a href="policies.html">Our policies</a></nav></div>
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">Fundraising &amp; participation</div>
@@ -69,7 +69,7 @@ footer a{color:#e5eadd}
 
   <section class="block">
     <h2>Poll participation</h2>
-    <p class="lead">Votes are anonymous: the records hold a choice and a time, never a name, email, or invitation. The opinion poll closed on 10 December 2026, and its final aggregate totals are published here.</p>
+    <p class="lead">Votes are anonymous: the records hold a choice and a time, never a name, email, or invitation. The poll has been reopened, so the running totals update here as votes come in.</p>
     <div class="results" id="results">
       <div class="question" id="question">Do you agree with the Freedom of Free Will policy?</div>
       <div class="barrow"><span>Agree</span><div class="track"><div class="fill" data-choice="agree"></div></div><span class="count" data-count="agree">—</span></div>
@@ -79,9 +79,9 @@ footer a{color:#e5eadd}
         <div class="mini"><strong id="vote-total">—</strong><span id="vote-total-label">Accepted votes</span></div>
         <div class="mini"><strong id="vote-status">—</strong><span>Publishing</span></div>
       </div>
-      <div class="note" id="results-note"><strong>Poll closed 10 December 2026.</strong> The final aggregate totals are published below; individual votes and voter identities are never displayed.</div>
+      <div class="note" id="results-note"><strong>Poll reopened.</strong> Voting is open again; the running totals appear here and update as responses come in.</div>
     </div>
-    <div class="cta"><a class="btn btn-secondary" href="voter-dashboard.html">See the published results ↗</a><a class="btn btn-secondary" href="policies.html">Read the policy</a></div>
+    <div class="cta"><a class="btn btn-secondary" href="poll.html">Open the opinion poll ↗</a><a class="btn btn-secondary" href="voter-dashboard.html">Voter overview</a></div>
   </section>
 </main>
 <footer><div class="wrap"><span>© 2026 True Free Will Society · Figures read live from the Society’s records</span><a href="index.html">Return to the website</a></div></footer>
@@ -126,10 +126,10 @@ async function loadResults() {
     set('vote-status', 'Published');
     if (!data.total) {
       set('vote-total', '0');
-      document.getElementById('results-note').innerHTML = '<strong>No responses were recorded.</strong> The poll closed on 10 December 2026 without any responses.';
+      document.getElementById('results-note').innerHTML = '<strong>No votes yet.</strong> Voting is open to everyone and takes under a minute; totals update as responses arrive.';
       return;
     }
-    document.getElementById('results-note').innerHTML = '<strong>Poll closed 10 December 2026 · final totals.</strong> Individual votes and voter identities are never displayed.';
+    document.getElementById('results-note').innerHTML = '<strong>Published aggregate totals.</strong> Individual votes and voter identities are never displayed.';
   } catch (error) {
     set('vote-status', 'Unavailable');
   }
